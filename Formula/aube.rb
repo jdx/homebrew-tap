@@ -1,8 +1,8 @@
 class Aube < Formula
   desc "Fast Node.js package manager that drops into existing projects"
   homepage "https://aube.sh"
-  url "https://github.com/aubepkg/aube/archive/refs/tags/v2.12.1.tar.gz"
-  sha256 "21bb3c68b0ed370b76adf224f88f850d99d6c4832076958d7507657ffa73da1a"
+  url "https://github.com/aubepkg/aube/archive/refs/tags/v2.13.0.tar.gz"
+  sha256 "a85b272ee80f9e6141b20f1b24ac84c50b260cc7aa8619ba58002d4593a5b4d5"
   license "MIT"
 
   depends_on "rust" => :build
