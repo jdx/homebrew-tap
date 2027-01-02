@@ -5,3 +5,10 @@ extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
 schedule = "friday"
 # Without required checks, automatic merging could skip CI.
 automerge = false
+
+[tools]
+# Track the formula release without installing the binary on developer machines.
+"github:aubepkg/aube" = { version = "2.13.0", lazy = true, lazy_bins = ["aube"] }
+
+[tasks."upgrade:formula"]
+run = "python3 scripts/upgrade-formula.py"
