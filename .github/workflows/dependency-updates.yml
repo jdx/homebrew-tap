@@ -45,4 +45,4 @@ jobs:
         with:
           token: ${{ steps.octroi.outputs.token }}
           groups: ${{ github.event_name == 'workflow_dispatch' && '*' || '' }}
-          min_version: 2026.12.23
+          min_version: 2027.1.0
