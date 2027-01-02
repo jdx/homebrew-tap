@@ -6,7 +6,8 @@ import tomllib
 import urllib.request
 from pathlib import Path
 
-version = tomllib.loads(Path("mise.toml").read_text())["tools"]["github:aubepkg/aube"]["version"]
+config = tomllib.loads(Path("mise.toml").read_text())
+version = config["tasks"]["aube:version"]["tools"]["github:aubepkg/aube"]
 if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
     raise SystemExit(f"Expected a stable Aube release, got {version!r}")
 
