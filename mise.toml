@@ -1,0 +1,20 @@
+# include_task_tools needs mise 2027.1.0.
+min_version = "2027.1.0"
+
+[upgrade_prs]
+extends = "git::https://github.com/jdx/workflows.git//upgrade-prs.toml"
+schedule = "friday"
+# Without required checks, automatic merging could skip CI.
+automerge = false
+
+[upgrade_prs.groups.tools]
+include_task_tools = true
+
+# Keep the upstream binary off PATH while testing the Homebrew build.
+[tasks."aube:version"]
+description = "Show the upstream binary version for comparison with the formula"
+tools."github:aubepkg/aube" = "2.13.0"
+run = "aube --version"
+
+[tasks."upgrade:formula"]
+run = "python3 scripts/upgrade-formula.py"
